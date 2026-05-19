@@ -1,103 +1,103 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿//using System;
+//using System.Collections.Generic;
+//using System.Text;
 
-namespace Car_uge_12
-{
-        public class DataHandler
+//namespace Car_uge_12
+//{
+//        public class DataHandler
 
-        {
+//        {
 
-            public string FilePath { get; set; }
-
-
-            public DataHandler(string filePath)
-
-            {
-
-                FilePath = filePath;
-
-            }
+//            public string FilePath { get; set; }
 
 
-            // Gem alle biler til filen
+//            public DataHandler(string filePath)
 
-            public void SaveCarsToFile(List<Car> cars)
+//            {
 
-            {
+//                FilePath = filePath;
 
-                using (StreamWriter sw = new StreamWriter(FilePath))
-
-                {
-
-                    foreach (Car car in cars)
-
-                    {
-
-                        sw.WriteLine(car.ToString());
-
-                    }
-
-                }
-
-                Console.WriteLine($"{cars.Count} biler gemt i {FilePath}");
-
-            }
+//            }
 
 
-            // Indlæs alle biler fra filen
+//            // Gem alle biler til filen
 
-            public List<Car> LoadCarsFromFile()
+//            public void SaveCarsToFile(List<Car> cars)
 
-            {
+//            {
 
-                List<Car> cars = new List<Car>();
+//                using (StreamWriter sw = new StreamWriter(FilePath))
 
+//                {
 
-                if (!File.Exists(FilePath))
+//                    foreach (Car car in cars)
 
-                {
+//                    {
 
-                    Console.WriteLine("Ingen fil fundet — starter med tom liste.");
+//                        sw.WriteLine(car.ToString());
 
-                    return cars;
+//                    }
 
-                }
+//                }
 
+//                Console.WriteLine($"{cars.Count} biler gemt i {FilePath}");
 
-                using (StreamReader sr = new StreamReader(FilePath))
-
-                {
-
-                    string line;
-
-                    while ((line = sr.ReadLine()) != null)
-
-                    {
-
-                        if (string.IsNullOrEmpty(line)) continue;
+//            }
 
 
-                        string type = line.Split(',')[0];
+//            // Indlæs alle biler fra filen
+
+//            public List<Car> LoadCarsFromFile()
+
+//            {
+
+//                List<Car> cars = new List<Car>();
 
 
-                        if (type == "FuelCar")
+//                if (!File.Exists(FilePath))
 
-                            cars.Add(FuelCar.FromString(line));
+//                {
 
-                        else if (type == "ElectricCar")
+//                    Console.WriteLine("Ingen fil fundet — starter med tom liste.");
 
-                            cars.Add(ElectricCar.FromString(line));
+//                    return cars;
 
-                    }
-
-                }
+//                }
 
 
-                Console.WriteLine($"{cars.Count} biler indlaest fra {FilePath}");
+//                using (StreamReader sr = new StreamReader(FilePath))
 
-                return cars;
+//                {
 
-            }
-        }
-    }
+//                    string line;
+
+//                    while ((line = sr.ReadLine()) != null)
+
+//                    {
+
+//                        if (string.IsNullOrEmpty(line)) continue;
+
+
+//                        string type = line.Split(',')[0];
+
+
+//                        if (type == "FuelCar")
+
+//                            cars.Add(FuelCar.FromString(line));
+
+//                        else if (type == "ElectricCar")
+
+//                            cars.Add(ElectricCar.FromString(line));
+
+//                    }
+
+//                }
+
+
+//                Console.WriteLine($"{cars.Count} biler indlaest fra {FilePath}");
+
+//                return cars;
+
+//            }
+//        }
+//    }

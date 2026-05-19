@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Text;
 using System.IO;
 using System.Linq;
+using CarApp.Core.Models;
 
-namespace Car_uge_12
+namespace CarApp.Core.Repositories
 {
     public interface ICarRepository
     {

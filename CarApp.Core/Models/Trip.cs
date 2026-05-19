@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Car_uge_12
+namespace CarApp.Core.Models
 {
     public class Trip
     {

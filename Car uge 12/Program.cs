@@ -1,58 +1,43 @@
-﻿namespace Car_uge_12
-{
+﻿namespace Car_uge_12;
+using CarApp.Core.Models;
+using CarApp.Core.Repositories;
+using System;
+using System.Linq;
     internal class Program
     {
         static void Main(string[] args)
         {
-            //string brand, string model, int year, double kmPerLiter, double tankCapacity, string licensePlate, double price
-            FuelCar fc = new FuelCar("Toyota", "Corolla", 2022, 18, 50, "AB12345");
-            //string brand, string model, int year,double batteryCapacity, double kmPerKwh, string licensePlate, double price
-            ElectricCar ec = new ElectricCar("Tesla", "Model 3", 2023, 75, 6.5, "CD67890");
+        // Skift mellem InMemory og File med én linje
 
-            House h = new House("Strandvejen 42, 2900 Hellerup", 1965, 4200000, "1234-AB");
+        // ICarRepository repo = new InMemoryCarRepository();
 
-
-           
+        ICarRepository repo = new FileCarRepository("cars.txt");
 
 
-            List<ISellable> forSale = new List<ISellable> { fc, ec };
+        Console.WriteLine($"System starter: {repo.GetAll().Count()} biler indlæst.");
 
 
-            forSale.Add(h);
+        if (!repo.GetAll().Any())
 
-           
+        {
 
+            repo.Add(new FuelCar("Toyota", "Corolla", 2022, 18, 50, "AB12345"));
 
-            foreach (ISellable s in forSale)
+            repo.Add(new ElectricCar("Tesla", "Model 3", 2023, 75, 6.5, "CD67890"));
 
-            {
+            repo.Add(new FuelCar("BMW", "320d", 2021, 15, 60, "XY99999"));
 
-                Console.WriteLine(s.GetSalesSummary());
+            Console.WriteLine("Foerste kørsel: 3 biler tilfoejat.");
 
-            }
-
-
-
-            // Beregn samlet salgspris 
-
-            double total = 0;
-
-            foreach (ISellable s in forSale)
-
-                total += s.Price;
-
-            Console.WriteLine($"Samlet beholdningsværdi: {total:N0} kr");
-
-            List<IInsurable> insured = new List<IInsurable> { fc, ec };
-
-            insured.Add(h);
-
-
-            foreach (IInsurable i in insured)
-
-                Console.WriteLine($"{i.RegistrationNumber}: {i.GetInsuranceRate():F1}%");
-
-            Console.ReadLine();
         }
+
+
+        foreach (Car car in repo.GetAll())
+
+            Console.WriteLine($" {car.Brand} {car.Model} ({car.Year}) — { car.LicensePlate}");
+
+
+Console.WriteLine("Program slutter.");
     }
-}
+    }
+

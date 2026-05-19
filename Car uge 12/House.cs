@@ -1,56 +1,56 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿//using System;
+//using System.Collections.Generic;
+//using System.Text;
 
-namespace Car_uge_12
-{
-    public class House : ISellable, IInsurable
+//namespace Car_uge_12
+//{
+//    public class House : ISellable, IInsurable
 
-    {
+//    {
 
-        public string Address { get; }
+//        public string Address { get; }
 
-        public int YearBuilt { get; }
+//        public int YearBuilt { get; }
 
-        public double Price { get; }
+//        public double Price { get; }
 
-        public string RegistrationNumber { get; }  // matrikelnummer 
-
-
-
-        public House(string address, int yearBuilt, double price, string cadastralNumber)
-
-        {
-
-            Address = address;
-
-            YearBuilt = yearBuilt;
-
-            Price = price;
-
-            RegistrationNumber = cadastralNumber;
-
-        }
+//        public string RegistrationNumber { get; }  // matrikelnummer 
 
 
 
-        public string GetSalesSummary()
+//        public House(string address, int yearBuilt, double price, string cadastralNumber)
 
-        {
+//        {
 
-            return $"{Address}, opført {YearBuilt}, pris: {Price:N0} kr";
+//            Address = address;
 
-        }
+//            YearBuilt = yearBuilt;
+
+//            Price = price;
+
+//            RegistrationNumber = cadastralNumber;
+
+//        }
 
 
 
-        public double GetInsuranceRate()
+//        public string GetSalesSummary()
 
-        {
+//        {
 
-            return YearBuilt < 1980 ? 1.8 : 1.2;  // ældre huse er dyrere at forsikre 
+//            return $"{Address}, opført {YearBuilt}, pris: {Price:N0} kr";
 
-        }
+//        }
 
-    }
-}
+
+
+//        public double GetInsuranceRate()
+
+//        {
+
+//            return YearBuilt < 1980 ? 1.8 : 1.2;  // ældre huse er dyrere at forsikre 
+
+//        }
+
+//    }
+//}
